@@ -19,7 +19,7 @@ html.newsroom-starting::after { content: "Loading weather dashboard…"; positio
   timer = setTimeout(window.finishNewsroomLoad, 8000);
 })();
 </script>
-<link rel="preload" href="scripts/homepage-newsroom-test.js?v=20261109-rotation" as="script">
+<link rel="preload" href="scripts/homepage-newsroom-test.js?v=20261216annual" as="script">
 
   <meta charset="UTF-8" />
   <meta name="description" content="Live radar, active NWS alerts, SPC outlooks, forecast monitoring, and storm operations from Zacharologist Wx.">
@@ -28,7 +28,7 @@ html.newsroom-starting::after { content: "Loading weather dashboard…"; positio
   <link rel="icon" type="image/jpeg" href="/hero.jpg">
 <link
   rel="preload"
-  href="scripts/homepage-ops-reference.js?v=20260928c"
+  href="scripts/homepage-ops-reference.js?v=20261216annual"
   as="script">
 <script
   id="homepage-ops-bootstrap"
@@ -12235,7 +12235,7 @@ body {
       <span>Analysis</span>
     </a>
 
-    <a href="storm-reports.html">
+    <a href="storm-reports.html?v=20261216annual">
 
       Storm Reports
 
@@ -12568,7 +12568,7 @@ body {
 
 <script
   id="desktop-ops-reference-layout-js"
-  src="scripts/homepage-ops-reference.js?v=20260928c">
+  src="scripts/homepage-ops-reference.js?v=20261216annual">
 </script>
 
 <div class="radar-modal" id="radarModal">
@@ -17917,7 +17917,7 @@ setInterval(loadSPCImages, 10 * 60 * 1000);
     if (!stormChasing) return;
 
     const link = document.createElement("a");
-    link.href = "storm-reports.html";
+    link.href = "storm-reports.html?v=20261216annual";
     link.textContent = "Storm Reports";
     link.className = stormChasing.className;
     stormChasing.insertAdjacentElement("beforebegin", link);
@@ -17928,8 +17928,9 @@ setInterval(loadSPCImages, 10 * 60 * 1000);
 
     const now = new Date();
     const params = new URLSearchParams({
-      year: String(now.getFullYear()),
-      month: String(now.getMonth() + 1),
+      v: "20261216annual",
+      year: String(now.getUTCFullYear()),
+      month: "0",
       scope: "national",
       type: "all",
       dataset: "preliminary",
@@ -18195,8 +18196,9 @@ setInterval(loadSPCImages, 10 * 60 * 1000);
   function stormReportsMenuUrl() {
     const now = new Date();
     const params = new URLSearchParams({
-      year: String(now.getFullYear()),
-      month: String(now.getMonth() + 1),
+      v: "20261216annual",
+      year: String(now.getUTCFullYear()),
+      month: "0",
       scope: "national",
       state: "NC",
       type: "all",
@@ -18241,7 +18243,7 @@ setInterval(loadSPCImages, 10 * 60 * 1000);
 })();
 </script>
 
-<script src="scripts/homepage-newsroom-test.js?v=20261109-rotation"></script>
+<script src="scripts/homepage-newsroom-test.js?v=20261216annual"></script>
 <script src="scripts/homepage-spc-carousel.js?v=20261109-rotation"></script>
 <script src="scripts/homepage-national-monitoring-test.js?v=20261022a"></script>
 </body>
