@@ -419,36 +419,13 @@
     return match ? Number(match[0]) : null;
   }
 
-  function stormReportsPageUrl(hazard, monthLabel) {
-    const monthNumbers = {
-      january: 1,
-      february: 2,
-      march: 3,
-      april: 4,
-      may: 5,
-      june: 6,
-      july: 7,
-      august: 8,
-      september: 9,
-      october: 10,
-      november: 11,
-      december: 12
-    };
-
-    const match = clean(monthLabel).match(/^([A-Za-z]+)\s+(\d{4})$/);
-    const fallbackDate = new Date(Date.now() - (12 * 60 * 60 * 1000));
-    const year = match
-      ? Number(match[2])
-      : fallbackDate.getUTCFullYear();
-    const month = match
-      ? monthNumbers[match[1].toLowerCase()]
-      : fallbackDate.getUTCMonth() + 1;
-
+  function stormReportsPageUrl() {
     const query = new URLSearchParams({
-      year: String(year),
-      month: String(month || fallbackDate.getUTCMonth() + 1),
+      v: "20261216annual",
+      year: String(new Date().getUTCFullYear()),
+      month: "0",
       scope: "national",
-      type: hazard,
+      type: "all",
       dataset: "preliminary",
       view: "map"
     });
@@ -716,10 +693,10 @@ const threats = [
     </div>
 
     <a class="ops-report-month-total ops-report-month-link"
-      href="${esc(stormReportsPageUrl("tornado", tornadoMonth))}"
+      href="${esc(stormReportsPageUrl())}"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Open tornado reports in the Storm Report Explorer">
+      aria-label="Open current-year annual all-severe reports in the Storm Report Explorer">
       <span>${esc(`${tornadoMonth} total`)}</span>
       <strong>${esc(tornadoMonthValue)}</strong>
       <span class="ops-report-month-arrow" aria-hidden="true">&#8250;</span>
@@ -825,10 +802,10 @@ const threats = [
           </div>
 
           <a class="ops-report-month-total ops-report-month-link"
-            href="${esc(stormReportsPageUrl("hail", hailMetric.monthLabel))}"
+            href="${esc(stormReportsPageUrl())}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open hail reports in the Storm Report Explorer">
+            aria-label="Open current-year annual all-severe reports in the Storm Report Explorer">
             <span>${esc(`${hailMetric.monthLabel} total`)}</span>
             <strong>${esc(hailMetric.monthValue)}</strong>
             <span class="ops-report-month-arrow" aria-hidden="true">&#8250;</span>
@@ -882,10 +859,10 @@ const threats = [
           </div>
 
           <a class="ops-report-month-total ops-report-month-link"
-            href="${esc(stormReportsPageUrl("wind", windMetric.monthLabel))}"
+            href="${esc(stormReportsPageUrl())}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open wind reports in the Storm Report Explorer">
+            aria-label="Open current-year annual all-severe reports in the Storm Report Explorer">
             <span>${esc(`${windMetric.monthLabel} total`)}</span>
             <strong>${esc(windMetric.monthValue)}</strong>
             <span class="ops-report-month-arrow" aria-hidden="true">&#8250;</span>
