@@ -3694,7 +3694,7 @@
 
       const state = {
         year: CURRENT_DATE.getUTCFullYear(),
-        month: CURRENT_DATE.getUTCMonth() + 1,
+        month: 0, // Annual year-to-date by default
         scope: "national",
         stateCode: "NC",
         hazard: "all",
@@ -3852,7 +3852,7 @@
         const params = new URLSearchParams(window.location.search);
         const currentYear = CURRENT_DATE.getUTCFullYear();
         const year = integer(params.get("year"), currentYear);
-        const month = integer(params.get("month"), CURRENT_DATE.getUTCMonth() + 1);
+        const month = integer(params.get("month"), 0);
         const scope = params.get("scope");
         const stateCode = clean(params.get("state")).toUpperCase();
         const hazard = params.get("type") || params.get("hazard");
