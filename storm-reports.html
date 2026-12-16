@@ -3811,6 +3811,9 @@
       }
 
       function integer(value, fallback) {
+        // Missing or blank URL parameters must not be coerced to zero.
+        // An explicit "0" remains valid for the Annual period.
+        if (value == null || String(value).trim() === "") return fallback;
         const number = Number(value);
         return Number.isInteger(number) ? number : fallback;
       }
