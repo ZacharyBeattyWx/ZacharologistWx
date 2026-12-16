@@ -118,7 +118,7 @@
   window.__ZACH_HOMEPAGE_OPS_CORE_LOADING__ = true;
 
   const core = document.createElement("script");
-  core.src = "scripts/homepage-ops-reference-core.js?v=20260909a";
+  core.src = "scripts/homepage-ops-reference-core.js?v=20261216annual";
   core.async = false;
   core.onload = () => {
     window.__ZACH_HOMEPAGE_OPS_CORE_LOADED__ = true;
